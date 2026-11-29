@@ -5,12 +5,11 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#0B3D2E",
   "theme_color": "#0B3D2E",
   "icons": [
     {
-      "src": "quranku-icon.png?size=192",
+      "src": "quranku-icon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
