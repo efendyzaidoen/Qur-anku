@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Qur'anKu - Versi 1.0 (Offline)</title>
 <!-- MENGGUNAKAN ICON.PNG -->
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="quranku-icon.png">
+<link rel="apple-touch-icon" href="quranku-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B3D2E">
 <style>
@@ -93,8 +93,7 @@ a.dev-link { color: var(--gold); text-decoration: none; font-weight: bold; }
 
 <div id="splash">
 <div class="splash-logo">
-<!-- LOGO SPLASH MENGGUNAKAN ICON.PNG -->
-<img src="icon.png" style="width:72px;height:72px;border-radius:16px;" alt="Logo">
+<img src="quranku-icon.png" style="width:72px;height:72px;border-radius:16px;" alt="Logo">
 <p style="font-size:28px;color:#D8B98A;margin-top:10px">القرآن الكريم</p>
 <p style="color:#2EC4B6;font-size:11px;letter-spacing:3px;margin-top:2px">QUR'ANKU</p>
 <span class="version-badge">VERSI 1.0</span>
@@ -107,8 +106,7 @@ a.dev-link { color: var(--gold); text-decoration: none; font-weight: bold; }
 <div class="menu">
 <div class="menu-top"><span><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> Cari</span><span id="themeLabel">Tema: Mengikuti HP</span></div>
 <div class="logo-center">
-<!-- LOGO MENU UTAMA MENGGUNAKAN ICON.PNG -->
-<img src="icon.png" style="width:48px;height:48px;border-radius:12px;" alt="Logo">
+<img src="quranku-icon.png" style="width:48px;height:48px;border-radius:12px;" alt="Logo">
 <h1>القرآن الكريم</h1><p>QUR'ANKU</p></div>
 <button class="menu-btn" onclick="showPage('quran')"><span class="left"><svg class="icon" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg> BACA QUR'AN</span><span>›</span></button>
 <button class="menu-btn" onclick="openLast()"><span class="left"><svg class="icon" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> TERAKHIR BACA</span><span>›</span></button>
@@ -179,7 +177,7 @@ a.dev-link { color: var(--gold); text-decoration: none; font-weight: bold; }
 <div id="page-info" class="page">
 <div class="topbar"><button onclick="showPage('settings')">‹</button><div><h2>Tentang Aplikasi</h2><small>Info & Developer</small></div></div>
 <div class="card" style="text-align:center; margin-top:20px;">
-    <img src="icon.png" style="width:64px;height:64px;border-radius:16px;margin-bottom:10px;" alt="Logo">
+    <img src="quranku-icon.png" style="width:64px;height:64px;border-radius:16px;margin-bottom:10px;" alt="Logo">
     <h2 style="color:var(--gold);">Qur'anKu</h2>
     <p style="margin-bottom:10px;">Versi 1.0.0</p>
     <p>Aplikasi Al-Qur'an Offline, Jadwal Sholat, dan Kompas Kiblat yang dirancang ringan dan tanpa iklan.</p>
@@ -440,6 +438,15 @@ async function loadPrayerOnline(){if(!navigator.onLine) return;try{let r=await f
 function toSec(t){let p=t.split(':');return (+p[0])*3600+(+p[1])*60;}
 function updateCountdown(){let now=new Date();let nowSec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();let list=[['Imsak',times.Imsak],['Subuh',times.Fajr],['Dzuhur',times.Dhuhr],['Ashar',times.Asr],['Maghrib',times.Maghrib],['Isya',times.Isha]];let next=list.find(x=>toSec(x[1])>nowSec)||['Subuh besok',times.Fajr];let diff=toSec(next[1])-nowSec;if(diff<0)diff+=86400;let h=Math.floor(diff/3600),m=Math.floor((diff%3600)/60),s=diff%60;document.getElementById('nextName').innerText=next[0];document.getElementById('countSholat').innerText=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');let hhmm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');list.forEach(([nm,tm])=>{if(tm===hhmm&&notified[nm]!==new Date().toDateString()){notified[nm]=new Date().toDateString();showAdzan(nm,tm);}});let mdiff=toSec(times.Maghrib)-nowSec;document.getElementById('countPuasa').innerText=mdiff<0?'Sudah Buka':String(Math.floor(mdiff/3600)).padStart(2,'0')+':'+String(Math.floor((mdiff%3600)/60)).padStart(2,'0')+':'+String(mdiff%60).padStart(2,'0');}
 setInterval(updateCountdown,1000);renderPrayer();updateQibla();loadPrayerOnline();
+
+/* ===== SERVICE WORKER (UNTUK PWA) ===== */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => console.log('SW OK!', reg))
+      .catch(err => console.log('SW Gagal!', err));
+  });
+}
 </script>
 </body>
 </html>
