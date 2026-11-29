@@ -69,7 +69,7 @@ select{width:100%;background:var(--card);border:1px solid var(--border);color:va
 .circle{width:200px;height:200px;border:4px solid var(--gold);border-radius:50%;margin:16px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#145A44,#0B3D2E);cursor:pointer;color:#fff}.circle b{font-size:52px}
 .switch{width:52px;height:30px;background:#ccc;border-radius:99px;position:relative;cursor:pointer;flex-shrink:0;border:none}.switch.on{background:#34C759}.switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.2s}.switch.on i{left:25px}
 .tajwid-box{background:var(--card);border:1px solid var(--gold);border-radius:12px;margin:0 16px 10px;padding:10px;font-size:11px;line-height:1.7;color:var(--muted)}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;padding:20px}.modal.show{display:block}.modal-box{background:var(--card);color:var(--text);max-width:400px;margin:20px auto;padding:20px;border-radius:18px;font-size:13px;line-height:1.7}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;padding:20px}.modal.show{display:block}.modal-box{background:var(--card);color:var(--text);max-width:400px;margin:20px auto;padding:20px;border-radius:18px;font-size:13px;line-height:1.7;max-height: 80vh; overflow-y: auto;}
 .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#1A1A1A;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;z-index:2000;display:none;white-space:nowrap}.toast.show{display:block}
 input[type=range]{width:100%;margin:12px 0;accent-color:#C9A227}
 .preview-arab{text-align:right;font-size:var(--arab-size);line-height:1.8;background:var(--card2);padding:12px;border-radius:12px;margin-top:10px;direction:rtl}
@@ -82,6 +82,7 @@ input[type=range]{width:100%;margin:12px 0;accent-color:#C9A227}
 .rek-num{color:var(--text)!important;text-decoration:none!important;-webkit-text-fill-color:var(--text)!important}
 .offline-badge{position:fixed;top:0;left:0;right:0;background:#FF9500;color:#fff;text-align:center;font-size:11px;padding:4px;z-index:9998;display:none;padding-top:env(safe-area-inset-top)}
 .offline-badge.show{display:block}
+a.dev-link { color: var(--gold); text-decoration: none; font-weight: bold; }
 </style>
 </head>
 <body>
@@ -149,15 +150,79 @@ input[type=range]{width:100%;margin:12px 0;accent-color:#C9A227}
 
 <div id="page-settings" class="page">
 <div class="topbar"><button onclick="showPage('menu')">‹</button><div><h2>Pengaturan</h2><small>Qur'anKu Versi 1.0</small></div></div>
-<div class="card"><b>Qur'anKu Versi 1.0</b><p>Versi pertama. Al-Qur'an Offline, Jadwal Sholat, Kompas Kiblat, Tasbih.</p><span class="version-badge">VERSI 1.0 • STABLE</span></div>
+<div class="card"><b>Qur'anKu Versi 1.0</b><p>Al-Qur'an Offline, Jadwal Sholat, Kompas Kiblat, Tasbih.</p><span class="version-badge">VERSI 1.0 • STABLE</span></div>
 <div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>Tema Mengikuti HP</b><p id="themeStatus">HP kamu: Terang • App ikut terang</p></div><div class="switch on" id="themeSwitch"><i></i></div></div>
 <div class="card"><b>Bahasa Terjemahan</b><p id="langStatus">Aktif: Indonesia</p><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="mini lang-btn active" id="btnLangId" onclick="setLangFix('id')">Indonesia</button><button class="mini lang-btn" id="btnLangEn" onclick="setLangFix('en')">English</button><button class="mini lang-btn" id="btnLangAr" onclick="setLangFix('ar')">Arab Only</button></div></div>
 <div class="card"><b>Ukuran Huruf Arab: <span id="fontLabel" style="color:var(--gold)">34px</span></b><p>Geser slider atau pencet tombol, langsung berubah.</p><input type="range" id="fontSlider" min="24" max="52" value="34" oninput="setFontFix(this.value)"><div style="display:flex;gap:8px"><button class="mini" onclick="changeFontFix(-2)">A- Kecil</button><button class="mini" onclick="changeFontFix(2)">A+ Besar</button><button class="mini" onclick="setFontFix(34)">Reset 34px</button></div><div class="preview-arab" id="fontPreview">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div>
 <div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>Notifikasi Adzan</b><p id="notifStatus">Aktif</p></div><button class="switch on" id="notifSwitch" onclick="toggleNotifFix()"><i></i></button></div>
 <div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>Warna Tajwid</b><p id="tajwidStatus">Aktif</p></div><button class="switch on" id="tajwidSwitch" onclick="toggleTajwidFix()"><i></i></button></div>
-<div class="card" onclick="openPrivacy()" style="cursor:pointer"><b>Privacy Policy</b><p>Klik untuk lihat kebijakan privasi.</p></div>
+
+<!-- MENU BARU: INFO DEV & PRIVASI -->
+<div class="card" onclick="showPage('info')" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+    <div><b>Tentang Aplikasi & Developer</b><p>Informasi versi dan kontak pengembang.</p></div>
+    <span style="font-size:20px; color:var(--muted)">›</span>
+</div>
+
+<div class="card" onclick="showPage('privacy')" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+    <div><b>Kebijakan Privasi</b><p>Baca bagaimana kami melindungi data Anda.</p></div>
+    <span style="font-size:20px; color:var(--muted)">›</span>
+</div>
+
 <div class="card"><b>Infak Pengembang</b><p style="margin-top:8px;color:var(--text)">BCA: <span class="rek-num">2020604614</span><br><span style="color:var(--muted);font-size:12px">a.n Zaidun Efendi</span><br>DANA / OVO: <span class="rek-num">0819-0883-0799</span></p><button class="btn-gold" onclick="copyText('2020604614','Nomor BCA tersalin!')"><svg class="icon" style="stroke:#121212" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Salin BCA 2020604614</button><button class="btn-outline" style="margin-top:8px" onclick="copyText('081908830799','Nomor DANA tersalin!')">Salin DANA / OVO 081908830799</button><p style="font-size:11px;margin-top:8px">Pastikan nama: Zaidun Efendi sebelum transfer.</p></div>
 <div class="card" style="text-align:center"><p>© 2026 Qur'anKu • Versi 1.0</p></div>
+</div>
+
+<!-- HALAMAN BARU: INFORMASI APLIKASI -->
+<div id="page-info" class="page">
+<div class="topbar"><button onclick="showPage('settings')">‹</button><div><h2>Tentang Aplikasi</h2><small>Info & Developer</small></div></div>
+<div class="card" style="text-align:center; margin-top:20px;">
+    <svg width="64" height="64" viewBox="0 0 64 64" style="margin-bottom:10px;"><rect width="64" height="64" rx="16" fill="#0B3D2E" stroke="#C9A227" stroke-width="2"/><path d="M32 14 L14 20 V44 L32 38 L50 44 V20 Z" fill="none" stroke="#C9A227" stroke-width="2.5"/><path d="M32 14 V38" stroke="#C9A227" stroke-width="2"/><circle cx="32" cy="49" r="3" fill="#C9A227"/></svg>
+    <h2 style="color:var(--gold);">Qur'anKu</h2>
+    <p style="margin-bottom:10px;">Versi 1.0.0</p>
+    <p>Aplikasi Al-Qur'an Offline, Jadwal Sholat, dan Kompas Kiblat yang dirancang ringan dan tanpa iklan.</p>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom:15px; color:var(--text);">Informasi Pengembang</h3>
+    <div style="margin-bottom:10px;">
+        <p style="font-size:11px; color:var(--muted);">Nama</p>
+        <b>Efendy Zaidun</b>
+    </div>
+    <div style="margin-bottom:10px;">
+        <p style="font-size:11px; color:var(--muted);">Email</p>
+        <a href="mailto:efendyzaidoen@gmail.com" class="dev-link">efendyzaidoen@gmail.com</a>
+    </div>
+    <div>
+        <p style="font-size:11px; color:var(--muted);">Instagram</p>
+        <a href="https://instagram.com/edhotensei.id" target="_blank" class="dev-link">@edhotensei.id</a>
+    </div>
+</div>
+
+<div class="card" style="text-align:center; font-size:11px;">
+    <p>© 2026 Efendy Zaidun.<br>Dibuat dengan ❤️ untuk umat.</p>
+</div>
+</div>
+
+<!-- HALAMAN BARU: KEBIJAKAN PRIVASI -->
+<div id="page-privacy" class="page">
+<div class="topbar"><button onclick="showPage('settings')">‹</button><div><h2>Kebijakan Privasi</h2><small>Terakhir diperbarui: 2026</small></div></div>
+<div class="card">
+    <h3 style="margin-bottom:10px; color:var(--gold);">1. Informasi yang Kami Kumpulkan</h3>
+    <p style="margin-bottom:15px;">Aplikasi Qur'anKu <b>TIDAK</b> mengumpulkan, menyimpan, atau membagikan data pribadi Anda ke server mana pun. Semua data (seperti riwayat bacaan terakhir dan pengaturan font) disimpan secara lokal di perangkat Anda menggunakan <i>Local Storage</i>.</p>
+
+    <h3 style="margin-bottom:10px; color:var(--gold);">2. Izin Perangkat (GPS & Sensor)</h3>
+    <p style="margin-bottom:15px;">Aplikasi ini meminta izin <b>Lokasi (GPS)</b> dan <b>Sensor Gerak (Kompas)</b> HANYA untuk keperluan menghitung arah Kiblat dan jadwal sholat di perangkat Anda. Data lokasi tidak pernah dikirim atau disimpan oleh pengembang.</p>
+
+    <h3 style="margin-bottom:10px; color:var(--gold);">3. Koneksi Internet</h3>
+    <p style="margin-bottom:15px;">Aplikasi dapat berjalan sepenuhnya secara offline. Jika terhubung ke internet, aplikasi mungkin memuat jadwal sholat terkini dari API publik, namun tanpa mengirimkan identitas Anda.</p>
+
+    <h3 style="margin-bottom:10px; color:var(--gold);">4. Perubahan Kebijakan</h3>
+    <p style="margin-bottom:15px;">Kami dapat memperbarui kebijakan ini dari waktu ke waktu. Perubahan akan diinformasikan melalui pembaruan aplikasi.</p>
+
+    <h3 style="margin-bottom:10px; color:var(--gold);">5. Hubungi Kami</h3>
+    <p>Jika ada pertanyaan mengenai privasi, silakan hubungi:<br><br>
+    <b>Email:</b> <a href="mailto:efendyzaidoen@gmail.com" class="dev-link">efendyzaidoen@gmail.com</a></p>
+</div>
 </div>
 
 <div id="page-tasbih" class="page">
@@ -166,7 +231,6 @@ input[type=range]{width:100%;margin:12px 0;accent-color:#C9A227}
 </div>
 
 <div class="modal" id="adzanModal"><div class="modal-box" style="text-align:center"><h2>Waktu <span id="adzanName">Dzuhur</span></h2><p id="adzanTime"></p><button class="btn-gold" onclick="closeAdzan()">Siap Sholat</button></div></div>
-<div class="modal" id="privacyModal"><div class="modal-box"><button onclick="closePrivacy()" style="float:right;background:#888;color:#fff;border:none;padding:6px 12px;border-radius:99px">✕</button><h2>Privacy Policy - Qur'anKu Versi 1.0</h2><p style="margin-top:10px">Qur'anKu Versi 1.0 TIDAK kumpulkan data pribadi. Lokasi hanya di HP untuk jadwal sholat & kompas kiblat.</p><p>© 2026 Qur'anKu • Versi 1.0</p></div></div>
 <div class="toast" id="toast"></div>
 <audio id="audioPlayer" style="display:none"></audio>
 
@@ -214,8 +278,6 @@ function toggleNotifFix(){notifOn=!notifOn;LS.set('quranku_notif',notifOn?'on':'
 function toggleTajwidFix(){tajwidOn=!tajwidOn;LS.set('quranku_tajwid',tajwidOn?'on':'off');syncSwitches();showToast(tajwidOn?'Warna Tajwid ON':'Warna Tajwid OFF');if(document.getElementById('page-reader').classList.contains('active')) openSurah(currentSurah,true);}
 function toggleTajwidBtn(){toggleTajwidFix();} syncSwitches();
 
-function openPrivacy(){document.getElementById('privacyModal').classList.add('show')}
-function closePrivacy(){document.getElementById('privacyModal').classList.remove('show')}
 function showAdzan(n,t){if(!notifOn) return;document.getElementById('adzanName').innerText=n;document.getElementById('adzanTime').innerText='Pukul '+t;document.getElementById('adzanModal').classList.add('show');}
 function closeAdzan(){document.getElementById('adzanModal').classList.remove('show')}
 let notified={};
@@ -242,7 +304,6 @@ async function loadFullOffline() {
     const data = await res.json();
     Object.assign(OFFLINE_AYAT, data);
     fullOfflineLoaded = true;
-    console.log("Semua 114 surah berhasil dimuat offline!");
   } catch (e) { console.log("Data JSON belum ada/gagal dimuat."); }
 }
 
